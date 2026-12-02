@@ -88,3 +88,6 @@ body.adm{background:#0c0a0d;color:var(--silver);margin:0;font-family:'IBM Plex S
  .vgrid{grid-template-columns:1fr 1fr}
 }
 @media print{.side,.top .b,.toasts,.noprint{display:none!important}body.adm{background:#fff;color:#000}.adm .panel,.adm .tblw{background:#fff;border-color:#bbb}.adm td,.adm th{color:#000}.app{display:block}}
+
+.app.solo{display:block;min-height:100vh}
+.login{width:calc(100% - 32px)}
