@@ -74,6 +74,7 @@
   A.NAV = [['overview', 'نظرة عامة'], ['orders', 'الطلبات'], ['products', 'المنتجات'], ['categories', 'التصنيفات'], ['inventory', 'المخزون'], ['customers', 'العملاء'], ['reviews', 'التقييمات'], ['settings', 'الإعدادات']];
   A.shell = function () {
     var app = document.getElementById('app');
+    app.className = 'app';
     app.innerHTML = '<nav class="side" aria-label="القائمة"><div class="brandn">NOIR</div>' + A.NAV.map(function (n) { return '<a class="nl" href="#/' + n[0] + '" data-nav="' + n[0] + '">' + n[1] + (n[0] === 'orders' ? '<span class="nb" id="pendbadge" hidden></span>' : '') + '</a>' }).join('')
       + '<div class="sp"></div><a class="nl" href="../" target="_blank" rel="noopener">عرض المتجر ↗</a><button type="button" class="b sm" data-act="logout">تسجيل الخروج</button></nav><main class="main" id="main" tabindex="-1"></main>';
   };
@@ -115,6 +116,7 @@
   /* ---- login ---- */
   A.showLogin = function (msg) {
     A.tok++;
+    document.getElementById('app').className = 'app solo';
     document.getElementById('app').innerHTML = '<div class="login"><h1>لوحة تحكم NOIR</h1><p class="sub">دخول المسؤول فقط</p><form data-form="login" novalidate>'
       + '<div class="fld"><label for="lg-e">البريد الإلكتروني</label><input id="lg-e" type="email" autocomplete="username" dir="ltr" required></div>'
       + '<div class="fld"><label for="lg-p">كلمة المرور</label><input id="lg-p" type="password" autocomplete="current-password" dir="ltr" required></div>'
