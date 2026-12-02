@@ -378,3 +378,33 @@ section.dark{box-shadow:inset 0 0 160px rgba(0,0,0,.55)}
 #pv:not([hidden])::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22440%22 height=%22440%22 viewBox=%220 0 440 440%22%3E%3Cg fill=%22none%22 stroke=%22rgba(6,5,7,1)%22 stroke-width=%221.3%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3C%21-- perfume bottle --%3E%3Cg transform=%22translate(40 30) rotate(-8)%22%3E%3Crect x=%228%22 y=%2226%22 width=%2244%22 height=%2258%22 rx=%229%22/%3E%3Crect x=%2222%22 y=%2214%22 width=%2216%22 height=%2212%22 rx=%222%22/%3E%3Crect x=%2218%22 y=%224%22 width=%2224%22 height=%2210%22 rx=%223%22/%3E%3Cpath d=%22M16 44h28M16 54h28%22 opacity=%22.6%22/%3E%3Cpath d=%22M52 18q12 -6 18 2%22 /%3E%3Cpath d=%22M72 14l4 -2M72 22l5 1M70 8l3 -4%22 opacity=%22.7%22/%3E%3C/g%3E%3C%21-- rose --%3E%3Cg transform=%22translate(250 38)%22%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%225%22/%3E%3Cpath d=%22M30 25c8 -4 14 4 10 11c-5 8 -17 6 -19 -3c-2 -11 12 -19 24 -12c13 8 8 28 -6 31c-16 3 -28 -11 -22 -26%22/%3E%3Cpath d=%22M30 62v34M30 80c-12 -2 -16 -10 -16 -16c9 0 15 6 16 16zM30 86c10 -2 14 -8 14 -14c-8 0 -13 5 -14 14z%22/%3E%3C/g%3E%3C%21-- citrus --%3E%3Cg transform=%22translate(335 160)%22%3E%3Ccircle cx=%2234%22 cy=%2234%22 r=%2232%22/%3E%3Ccircle cx=%2234%22 cy=%2234%22 r=%2226%22 opacity=%22.6%22/%3E%3Cpath d=%22M34 8v52M8 34h52M15 15l38 38M53 15L15 53%22 opacity=%22.7%22/%3E%3C/g%3E%3C%21-- vanilla pods --%3E%3Cg transform=%22translate(70 170) rotate(18)%22%3E%3Cpath d=%22M0 70C20 40 50 10 100 0c-6 30 -30 62 -100 70z%22/%3E%3Cpath d=%22M8 62C34 42 60 24 90 8%22 opacity=%22.6%22/%3E%3C/g%3E%3C%21-- leaf --%3E%3Cg transform=%22translate(220 190) rotate(-30)%22%3E%3Cpath d=%22M0 70C0 30 30 4 70 0c4 40 -22 70 -70 70z%22/%3E%3Cpath d=%22M0 70C20 50 40 30 62 8M22 52l14 -2M36 38l16 -2%22 opacity=%22.7%22/%3E%3C/g%3E%3C%21-- amber drop --%3E%3Cg transform=%22translate(60 330)%22%3E%3Cpath d=%22M30 0c18 26 28 40 28 56a28 28 0 0 1 -56 0c0 -16 10 -30 28 -56z%22/%3E%3Cpath d=%22M16 56a14 14 0 0 0 14 14%22 opacity=%22.7%22/%3E%3C/g%3E%3C%21-- oud rings --%3E%3Cg transform=%22translate(190 340)%22%3E%3Cellipse cx=%2246%22 cy=%2240%22 rx=%2244%22 ry=%2234%22/%3E%3Cellipse cx=%2246%22 cy=%2240%22 rx=%2232%22 ry=%2224%22/%3E%3Cellipse cx=%2246%22 cy=%2240%22 rx=%2220%22 ry=%2214%22/%3E%3Cellipse cx=%2246%22 cy=%2240%22 rx=%228%22 ry=%225%22/%3E%3Cpath d=%22M2 40c0 20 20 40 44 40%22 opacity=%22.5%22/%3E%3C/g%3E%3C%21-- smoke --%3E%3Cg transform=%22translate(340 300)%22%3E%3Cpath d=%22M30 120c-24 -22 22 -34 4 -56c-18 -20 24 -34 8 -64%22/%3E%3Cpath d=%22M52 118c-18 -16 14 -26 2 -44%22 opacity=%22.6%22/%3E%3C/g%3E%3C%21-- jasmine --%3E%3Cg transform=%22translate(150 70)%22%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%223%22/%3E%3Cpath d=%22M18 15c-6 -12 6 -16 0 -14M21 17c10 -8 18 4 12 8M20 21c8 10 -4 18 -10 12M15 21c-10 4 -14 -8 -6 -11M15 16c-4 -10 4 -14 6 -12%22/%3E%3C/g%3E%3C%21-- sparkles --%3E%3Cg opacity=%22.8%22%3E%3Cpath d=%22M130 250v16M122 258h16%22/%3E%3Cpath d=%22M400 90v12M394 96h12%22/%3E%3Cpath d=%22M20 250v10M15 255h10%22/%3E%3Cpath d=%22M300 400v12M294 406h12%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");background-size:440px 440px;opacity:var(--mol)}
 #pv:not([hidden])>*{position:relative;z-index:2}
 :root{--mo:.14;--mol:.13;--gr:.18}
+
+/* ===== NOIR LUXE: product cards (glass vitrine + scent pyramid) ===== */
+#collection .prod{position:relative;padding:12px 12px 8px;border-radius:22px;background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 55%,rgba(247,75,1,.04));border:1px solid rgba(203,207,210,.16);box-shadow:0 30px 50px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);transition:transform 600ms var(--ease),border-color 600ms}
+#collection .prod:hover{transform:translateY(-6px);border-color:rgba(247,75,1,.4)}
+#collection .prod .ph{cursor:pointer}
+#collection .prod .ph{position:relative;aspect-ratio:4/5;border-radius:14px;background:radial-gradient(120% 90% at 50% 38%,#fff 40%,#e9e6e2)!important}
+#collection .prod .ph img{object-fit:contain;padding:8% 6% 10%;mix-blend-mode:multiply;transition:transform 900ms var(--ease),filter 700ms var(--ease)}
+#collection .prod.open .ph img{transform:scale(1.04);filter:blur(2px) opacity(.35)}
+@media (hover:hover){#collection .prod:hover .ph img{transform:scale(1.04);filter:blur(2px) opacity(.35)}#collection .prod:hover .nv{opacity:1;transform:none}}
+.nv{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:22px 20px;border-radius:inherit;color:#fff;
+ background:linear-gradient(180deg,rgba(20,12,8,.78),rgba(20,12,8,.92));opacity:0;transform:translateY(12px);transition:opacity 500ms var(--ease),transform 600ms var(--ease);backdrop-filter:blur(6px)}
+#collection .prod.open .nv,#collection .prod .ph:focus-visible .nv{opacity:1;transform:none}
+.nv .nh{font-size:.7rem;letter-spacing:.3em;color:var(--orange,#F74B01);text-transform:uppercase;border-bottom:1px solid rgba(203,207,210,.2);padding-bottom:10px;margin:0}
+.nv .nr{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:start;font-size:.82rem}
+.nv .nr b{color:rgba(203,207,210,.6);font-weight:500;letter-spacing:.08em}
+.nv .nr span{display:flex;flex-wrap:wrap;gap:6px}
+.nv .nr i{font-style:normal;border:1px solid rgba(203,207,210,.3);border-radius:999px;padding:3px 10px;font-size:.78rem}
+.nv .acs{margin-top:4px;display:grid;gap:7px}
+.nv .ac{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:10px;font-size:.76rem;color:rgba(203,207,210,.85)}
+.nv .ac em{font-style:normal}
+.nv .ac u{display:block;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--orange,#F74B01) var(--w),rgba(203,207,210,.15) var(--w))}
+#collection .prod .bd{padding:16px 8px 6px;gap:6px}
+#collection .prod .meta{opacity:1;font-size:.72rem;letter-spacing:.22em;color:rgba(203,207,210,.7)}
+#collection .prod h4{font-size:1.25rem;color:#fff}#collection .prod .body-4{font-size:1.2rem;font-weight:700;color:#fff}
+#collection .prod .btn.ghost{border:0;border-top:1px solid rgba(203,207,210,.16);border-radius:0;justify-content:space-between;padding:14px 4px 10px;min-height:0;background:transparent}
+#collection .prod .btn.ghost::after{content:"←";color:var(--orange,#F74B01);font-size:1.1rem}
+#collection .rail>.prod{flex:0 0 min(312px,80vw)}
+
+.nv{pointer-events:none}
+@media (prefers-reduced-motion:reduce){#collection .prod,.nv,#collection .prod .ph img{transition:none!important}}

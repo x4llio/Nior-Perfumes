@@ -8,7 +8,7 @@
 |---|---|---|
 | `categories` | تصنيفات التصفية | `slug`, `name`, `sort_order`, `active` |
 | `products` | العطور | `slug` (فريد، رابط العطر), `name`, `brand`, `category_id`, `is_niche`, `description`, `top_notes/mid_notes/base_notes` (text[]), `accords` (jsonb `[["vanilla",100]]`), `images` (text[]), `bg`, `featured`, `active`, `sort_order` |
-| `product_variants` | الأحجام | `product_id`, `size_ml` (50/100), `price` (NULL = غير متاح), `sale_price`, `stock` (NULL = غير متتبَّع), `low_stock_threshold`. فريد على (product_id, size_ml) |
+| `product_variants` | الأحجام | `product_id`, `size_ml` (50/75/100/125/200), `price` (NULL = غير متاح), `sale_price`, `stock` (NULL = غير متتبَّع), `low_stock_threshold`. فريد على (product_id, size_ml) |
 | `customers` | العملاء | `phone` (فريد), `name`. يُنشأ/يُحدَّث تلقائيًا عند الطلب |
 | `orders` | الطلبات | `order_number` (NOIR-1001…), `idem_key` (فريد), `status`, `payment_method` (cash/transfer), `payment_status`, `method` (pickup/delivery), `zone`, `area`, `subtotal`, `delivery_fee`, `delivery_fee_pending`, `total`, `stock_reserved`, `admin_notes` |
 | `order_items` | بنود الطلب | نسخة من الاسم والسعر وقت الطلب (لا تتغير لو تغير المنتج) |

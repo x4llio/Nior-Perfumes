@@ -64,7 +64,7 @@ create index if not exists products_category_idx on public.products (category_id
 create table if not exists public.product_variants (
   id         bigint generated always as identity primary key,
   product_id bigint not null references public.products(id) on delete cascade,
-  size_ml    int    not null check (size_ml in (50,100)),
+  size_ml    int    not null,
   price      numeric(10,2) check (price is null or price > 0),   -- NULL = غير متاح لهذا الحجم
   sale_price numeric(10,2) check (sale_price is null or sale_price > 0),
   stock      int check (stock is null or stock >= 0),
@@ -72,6 +72,10 @@ create table if not exists public.product_variants (
   unique (product_id, size_ml),
   check (sale_price is null or price is null or sale_price < price)
 );
+
+-- الأحجام المسموحة: 50 / 75 / 100 / 125 / 200 مل (تعديل الشرط آمن لقاعدة موجودة)
+alter table public.product_variants drop constraint if exists product_variants_size_ml_check;
+alter table public.product_variants add constraint product_variants_size_ml_check check (size_ml in (50,75,100,125,200));
 
 -- ---------- 5) العملاء ----------
 create table if not exists public.customers (
