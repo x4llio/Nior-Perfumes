@@ -12,14 +12,15 @@
   }
   function num(v) { v = v == null ? 0 : +v; return v > 0 ? v : 0 }
   function toP(r) {
-    var v = { 50: null, 100: null };
+    var SIZES = [50, 75, 100, 125, 200], v = {};
     (r.product_variants || []).forEach(function (x) { v[x.size_ml] = x });
-    function f(fn) { return [50, 100].map(function (s) { return v[s] ? fn(v[s]) : null }) }
+    function f(fn) { return SIZES.map(function (s) { return v[s] ? fn(v[s]) : null }) }
     var lp = f(function (x) { return num(x.price) }).map(num);
     var sp = f(function (x) { return num(x.sale_price) }).map(num);
     var imgs = list(r.images).map(img).filter(Boolean);
     var bg = /^#[0-9a-fA-F]{3,8}$/.test(r.bg || '') ? r.bg : '';
     return {
+      has: SIZES.map(function (s) { return !!v[s] }),
       id: r.slug, n: clean(r.name), b: clean(r.brand), g: r.categories ? clean(r.categories.name) : '',
       nc: r.is_niche ? 1 : 0, d: clean(r.description),
       p: lp.map(function (x, i) { return x && sp[i] && sp[i] < x ? sp[i] : x }), lp: lp,

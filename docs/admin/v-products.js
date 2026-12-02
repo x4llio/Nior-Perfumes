@@ -1,6 +1,6 @@
 /* المنتجات والتصنيفات */
 (function () {
-  var E = A.esc, PF = null;
+  var E = A.esc, PF = null, SIZES = [50, 75, 100, 125, 200];
   var BASE = '/storage/v1/object/public/catalog/';
 
   /* ---------- قائمة المنتجات ---------- */
@@ -12,18 +12,18 @@
       var list = r[0], cats = r[1];
       var rows = list.map(function (p) {
         var v = {}; (p.product_variants || []).forEach(function (x) { v[x.size_ml] = x });
-        function cell(s) { var x = v[s]; if (!x || x.price == null) return '<span class="sub">—</span>'; return (x.sale_price ? '<s class="sub">' + A.fmt(x.price) + '</s> ' + A.fmt(x.sale_price) : A.fmt(x.price)) + (x.stock === 0 ? ' <span class="chip st-cancelled">نفد</span>' : x.stock != null ? ' <span class="sub">(' + x.stock + ')</span>' : '') }
+        function cell(s) { var x = v[s]; if (!x) return ''; return '<div class="n"><span class="sub">' + s + ' مل:</span> ' + (x.price == null ? '<span class="sub">—</span>' : (x.sale_price ? '<s class="sub">' + A.fmt(x.price) + '</s> ' + A.fmt(x.sale_price) : A.fmt(x.price))) + (x.stock === 0 ? ' <span class="chip st-cancelled">نفد</span>' : x.stock != null ? ' <span class="sub">(' + x.stock + ')</span>' : '') + '</div>' }
         return '<tr data-s="' + E((p.name + ' ' + p.brand).toLowerCase()) + '" data-c="' + (p.category_id || '') + '" data-a="' + (p.active ? 1 : 0) + '">'
           + '<td><img class="thm" alt="" src="' + E(A.imgSrc((p.images || [])[0])) + '" loading="lazy"></td>'
           + '<td><a href="' + A.href('products', p.id) + '"><b>' + E(p.name) + '</b></a><div class="sub">' + E(p.brand) + (p.categories ? ' · ' + E(p.categories.name) : '') + '</div></td>'
-          + '<td class="n">' + cell(50) + '</td><td class="n">' + cell(100) + '</td>'
+          + '<td>' + (SIZES.map(cell).join('') || '<span class="sub">لا أحجام</span>') + '</td>'
           + '<td>' + (p.active ? '<span class="chip st-delivered">ظاهر</span>' : '<span class="chip st-cancelled">مخفي</span>') + '</td>'
           + '<td class="n"><a class="b sm" href="' + A.href('products', p.id) + '">تعديل</a> <button type="button" class="b sm" data-act="p-toggle" data-id="' + p.id + '" data-v="' + (p.active ? 0 : 1) + '">' + (p.active ? 'إخفاء' : 'إظهار') + '</button></td></tr>';
       }).join('');
       return {
         title: 'المنتجات', sub: list.length + ' منتج', actions: '<a class="b pri" href="#/products/new">+ منتج جديد</a>',
         html: '<div class="bar"><input type="search" id="pq" placeholder="ابحث بالاسم أو الماركة" data-live="plist" style="max-width:280px" aria-label="بحث"><select id="pc" data-live="plist" style="max-width:200px" aria-label="التصنيف"><option value="">كل التصنيفات</option>' + cats.map(function (c) { return '<option value="' + c.id + '">' + E(c.name) + '</option>' }).join('') + '</select><select id="pa" data-live="plist" style="max-width:160px" aria-label="الحالة"><option value="">الكل</option><option value="1">ظاهر</option><option value="0">مخفي</option></select></div>'
-          + '<div class="tblw"><table><thead><tr><th></th><th>المنتج</th><th>50 مل (د.ل)</th><th>100 مل (د.ل)</th><th>الحالة</th><th></th></tr></thead><tbody id="ptb">' + rows + '</tbody></table></div><p class="sub" id="pn"></p>'
+          + '<div class="tblw"><table><thead><tr><th></th><th>المنتج</th><th>الأحجام والأسعار (د.ل)</th><th>الحالة</th><th></th></tr></thead><tbody id="ptb">' + rows + '</tbody></table></div><p class="sub" id="pn"></p>'
       };
     });
   };
@@ -52,7 +52,7 @@
     v = v || {};
     function val(x) { return x == null ? '' : x }
     return '<div class="panel" style="margin-bottom:10px"><h2>حجم ' + sz + ' مل</h2><div class="row4">'
-      + '<div class="fld"><label for="pr' + sz + '">السعر (د.ل)</label><input id="pr' + sz + '" type="text" inputmode="decimal" value="' + E(val(v.price)) + '" placeholder="فارغ = غير متاح"></div>'
+      + '<div class="fld"><label for="pr' + sz + '">السعر (د.ل)</label><input id="pr' + sz + '" type="text" inputmode="decimal" value="' + E(val(v.price)) + '" placeholder="فارغ = لا يُباع بهذا الحجم"></div>'
       + '<div class="fld"><label for="sp' + sz + '">سعر التخفيض</label><input id="sp' + sz + '" type="text" inputmode="decimal" value="' + E(val(v.sale_price)) + '" placeholder="اختياري"></div>'
       + '<div class="fld"><label for="st' + sz + '">المخزون</label><input id="st' + sz + '" type="text" inputmode="numeric" value="' + E(val(v.stock)) + '" placeholder="فارغ = غير متتبَّع"></div>'
       + '<div class="fld"><label for="lw' + sz + '">تنبيه عند أقل من</label><input id="lw' + sz + '" type="text" inputmode="numeric" value="' + E(v.low_stock_threshold == null ? 3 : v.low_stock_threshold) + '"></div></div></div>';
@@ -80,7 +80,7 @@
         + '<div class="fld"><label for="f-desc">الوصف (اختياري، يظهر بدل الوصف التلقائي)</label><textarea id="f-desc" maxlength="1000">' + E(p.description || '') + '</textarea></div>'
         + '<div class="row3"><label class="chk"><input id="f-active" type="checkbox"' + (p.active ? ' checked' : '') + '> ظاهر في المتجر</label><label class="chk"><input id="f-niche" type="checkbox"' + (p.is_niche ? ' checked' : '') + '> عطر نيش</label><label class="chk"><input id="f-feat" type="checkbox"' + (p.featured ? ' checked' : '') + '> مميّز</label></div></div>'
         + '<div class="panel" style="margin-top:14px"><h2>الصور</h2><div id="imgbox">' + imgsHtml() + '</div><div class="drop"><label for="f-files" class="b">اختر صورًا من جهازك</label><input id="f-files" type="file" accept="image/jpeg,image/png,image/webp" multiple data-live="pfiles" style="display:none"><div class="hint">JPG أو PNG أو WebP. تُصغَّر تلقائيًا إلى 1600px. الحد الأقصى 5MB بعد التصغير.</div><p class="err" id="uperr" role="alert"></p></div></div>'
-        + '<div style="margin-top:14px">' + vrow(50, v[50]) + vrow(100, v[100]) + '</div>'
+        + '<div style="margin-top:14px"><div class="panel" style="margin-bottom:10px"><h2>الأحجام</h2><p class="sub" style="margin:0">اكتب سعرًا للأحجام التي تبيعها فقط. <b>اترك السعر فارغًا لحذف الحجم</b> من المتجر. لتغيير حجم عطر (مثلًا من 75 إلى 50): اكتب سعر 50 وامسح سعر 75 ثم احفظ.</p></div>' + SIZES.map(function (z) { return vrow(z, v[z]) }).join('') + '</div>'
         + '<div class="panel"><h2>الروائح</h2><div class="row3"><div class="fld"><label for="f-top">المكونات الافتتاحية</label><textarea id="f-top">' + E(lines(p.top_notes)) + '</textarea><div class="hint">افصل بفاصلة (،) أو سطر جديد. بالإنجليزية ليظهر الشرح والأيقونات.</div></div><div class="fld"><label for="f-mid">القلب</label><textarea id="f-mid">' + E(lines(p.mid_notes)) + '</textarea></div><div class="fld"><label for="f-base">القاعدة</label><textarea id="f-base">' + E(lines(p.base_notes)) + '</textarea></div></div>'
         + '<div class="row2"><div class="fld"><label for="f-acc">الأكوردات (سطر لكل أكورد: الاسم ثم النسبة)</label><textarea id="f-acc" dir="ltr" placeholder="vanilla 100&#10;amber 80">' + E(accTxt(p.accords)) + '</textarea></div><div class="fld"><label for="f-bg">لون خلفية الصورة (اختياري)</label><input id="f-bg" type="text" dir="ltr" maxlength="9" value="' + E(p.bg || '') + '" placeholder="#1c1c1c"></div></div></div>'
         + '<p class="err" id="f-err" role="alert"></p><div class="bar" style="margin-top:14px"><div><button class="b pri" type="submit" id="f-save">حفظ</button> <a class="b" href="#/products">إلغاء</a></div>' + (isNew ? '' : '<button type="button" class="b dng" data-act="p-del" data-id="' + p.id + '">حذف المنتج</button>') + '</div></form>';
@@ -157,16 +157,15 @@
     var bg = f.querySelector('#f-bg').value.trim(); if (bg && !/^#[0-9a-fA-F]{3,8}$/.test(bg)) errs.push('لون الخلفية يجب أن يكون مثل #1c1c1c');
     var ord = A.num(f.querySelector('#f-ord').value || '0'); if (isNaN(ord) || Math.floor(ord) !== ord) errs.push('ترتيب العرض رقم صحيح');
     var badAcc = [], acc = parseAcc(f.querySelector('#f-acc').value, badAcc); if (badAcc.length) errs.push('أكورد غير صحيح: ' + badAcc[0]);
-    var vars = [];
-    [50, 100].forEach(function (sz) {
+    var vars = [], dels = [];
+    SIZES.forEach(function (sz) {
       var e0 = errs.length, price = optNum('pr' + sz, 'سعر ' + sz + ' مل', errs, { pos: true }), sale = optNum('sp' + sz, 'سعر التخفيض ' + sz + ' مل', errs, { pos: true }), stock = optNum('st' + sz, 'مخزون ' + sz + ' مل', errs, { int: true }), lw = optNum('lw' + sz, 'حد التنبيه ' + sz + ' مل', errs, { int: true });
-      if (errs.length === e0) {
-        if (sale != null && price == null) errs.push('سعر التخفيض ' + sz + ' مل يحتاج سعرًا أصليًا');
-        else if (sale != null && sale >= price) errs.push('سعر التخفيض ' + sz + ' مل يجب أن يكون أقل من السعر');
-        if (lw == null) lw = 3;
-        vars.push({ size_ml: sz, price: price, sale_price: sale, stock: stock, low_stock_threshold: lw });
-      }
+      if (errs.length !== e0) return;
+      if (price == null) { if (sale != null) errs.push('سعر التخفيض ' + sz + ' مل يحتاج سعرًا أصليًا'); else dels.push(sz); return }
+      if (sale != null && sale >= price) { errs.push('سعر التخفيض ' + sz + ' مل يجب أن يكون أقل من السعر'); return }
+      vars.push({ size_ml: sz, price: price, sale_price: sale, stock: stock, low_stock_threshold: lw == null ? 3 : lw });
     });
+    if (!vars.length) errs.push('أضف سعرًا لحجم واحد على الأقل');
     if (!PF.imgs.length) errs.push('أضف صورة واحدة على الأقل');
     if (errs.length) { er.textContent = errs.join(' • '); return }
     var row = { slug: slug, name: name, brand: brand, category_id: f.querySelector('#f-cat').value ? +f.querySelector('#f-cat').value : null, is_niche: f.querySelector('#f-niche').checked,
@@ -176,7 +175,9 @@
     var req = PF.id ? SB.patch('products', 'id=eq.' + PF.id, row) : SB.insert('products', row, true);
     req.then(function (r) {
       var pid = PF.id || (r && r[0] && r[0].id); if (!pid) throw new Error('لم يتم الحصول على رقم المنتج');
-      return SB.upsert('product_variants', vars.map(function (v) { v.product_id = pid; return v }), 'product_id,size_ml').then(function () { return pid });
+      return SB.upsert('product_variants', vars.map(function (v) { v.product_id = pid; return v }), 'product_id,size_ml').then(function () {
+        return dels.length ? SB.del('product_variants', 'product_id=eq.' + pid + '&size_ml=in.(' + dels.join(',') + ')') : null;
+      }).then(function () { return pid });
     }).then(function (pid) {
       // حذف الصور المُزالة من التخزين (إن كانت في مخزن المتجر)
       PF.orig.filter(function (u) { return PF.imgs.indexOf(u) < 0 && u.indexOf(BASE) > -1 }).forEach(function (u) { SB.removeFile(decodeURIComponent(u.split(BASE)[1])).catch(function () {}) });

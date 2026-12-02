@@ -92,7 +92,7 @@
       main.innerHTML = '<div class="top"><div><h1>' + A.esc(r.title) + '</h1>' + (r.sub ? '<div class="sub">' + r.sub + '</div>' : '') + '</div><div>' + (r.actions || '') + '</div></div>' + r.html;
       document.title = r.title + ' - لوحة NOIR';
       if (r.after) r.after(main);
-    }).catch(function (e) { if (t !== A.tok) return; main.innerHTML = '<div class="panel"><p>' + A.esc(A.errText(e)) + '</p><button type="button" class="b" data-act="reload">إعادة المحاولة</button></div>'; if (e && e.status === 401) A.fail(e) });
+    }).catch(function (e) { if (t !== A.tok) return; console.error('view error', e && e.message, e && e.stack); main.innerHTML = '<div class="panel"><p>' + A.esc(A.errText(e)) + '</p><button type="button" class="b" data-act="reload">إعادة المحاولة</button></div>'; if (e && e.status === 401) A.fail(e) });
   };
   A.reload = function () { A.render() };
 

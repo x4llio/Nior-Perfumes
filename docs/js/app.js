@@ -16,7 +16,7 @@ var FB='<path d="M16 3l11 6v14l-11 6-11-6V9z"/><path d="M5 9l11 6 11-6M16 15v14"
 function ic(k){return '<span class="ic">'+(ICO[k]?'<img alt="" src="'+ICO[k]+'">':'<svg viewBox="0 0 32 32" aria-hidden="true">'+FB+'</svg>')+'</span>'}
 function sec(t,a){return a&&a.length?'<div class="ns"><h3 class="heading-5">'+t+'</h3><div class="notes">'+a.map(function(k){return '<div class="nt">'+ic(k)+'<span class="caption-1">'+nm(k)+'</span><span class="caption-3 meta">'+en(k)+'</span></div>'}).join('')+'</div></div>':''}
 function money(v,lp){return v?(lp&&lp>v?'<s class="was">'+lp+'</s> ':'')+'<b class="now">'+v+'</b> د.ل':'اسأل عن توفره عبر واتساب'}
-function pFrom(x){var b=0,sale=0,any=0;[0,1].forEach(function(i){var v=x.p[i];if(v>0){any=1;if(x.st[i]!==0&&(!b||v<b)){b=v;sale=x.lp[i]>v}}});return b?'من '+b+' د.ل'+(sale?' · تخفيض':''):(any?'نفد المخزون':'اسأل عن توفره عبر واتساب')}
+function pFrom(x){var b=0,sale=0,any=0;[0,1,2,3,4].forEach(function(i){if(!x.has[i])return;var v=x.p[i];if(v>0){any=1;if(x.st[i]!==0&&(!b||v<b)){b=v;sale=x.lp[i]>v}}});return b?'من '+b+' د.ل'+(sale?' · تخفيض':''):(any?'نفد المخزون':'اسأل عن توفره عبر واتساب')}
 function tags(x){var t=[];if(x.g)t.push(x.g);if(x.nc)t.push('نيش');return t.map(function(s){return '<span class="chip caption-1">'+s+'</span>'}).join('')}
 function desc(x){if(x.d)return esc(x.d);var s='عطر'+(x.g?' '+x.g:'')+' من '+x.b+'.';if(x.a.length)s+=' أبرز ملامحه: '+x.a.slice(0,3).map(function(t){return ACC[t[0]]||t[0]}).join('، ')+'.';return s}
 /* === إعدادات قاعدة البيانات (Supabase): ضع الرابط والمفتاح هنا === */
@@ -81,7 +81,7 @@ function view(x){
  h+='<p class="caption-1 meta">'+x.b+'</p><h1 class="heading-2">'+x.n+'</h1><div class="chips">'+tags(x)+'</div><p class="body-3 lead">'+desc(x)+'</p>';
  if(x.a.length)h+='<div class="ns"><h3 class="heading-5">الأكوردات الرئيسية</h3><div class="acc">'+x.a.map(function(t,i){return '<div class="ar"><span class="caption-1 al"><span class="em2" aria-hidden="true">'+(ACE[t[0]]||'•')+'</span>'+(ACC[t[0]]||esc(t[0]))+'</span><span class="ab"><i class="'+(i?'':'top')+'" style="--w:'+t[1]+'%;animation-delay:'+(i*80)+'ms"></i></span></div>'}).join('')+'</div></div>';
  h+='<div class="card price"><h3 class="title-2">السعر</h3>';
- [[50,0],[100,1]].forEach(function(z){var pr=x.p[z[1]],lp=x.lp[z[1]],st=x.st[z[1]],lw=x.lw[z[1]],mx=kMax(x.id,z[0]),out=pr>0&&st===0;h+='<div class="prow"><div><p class="title-1">'+z[0]+' مل</p><p class="body-4">'+(out?'نفد المخزون':money(pr,lp))+'</p>'+(pr>0&&st!=null&&st>0&&st<=lw?'<p class="caption-1 low">بقي '+st+(st===1?' فقط':' قطع فقط')+'</p>':'')+'</div>'+(pr>0&&!out?'<div class="pbuy" data-id="'+esc(x.id)+'" data-size="'+z[0]+'">'+kStep(1,false,mx)+'<button type="button" class="btn sm button-sm" data-a="add">أضف للسلة</button></div>':'<a class="btn sm button-sm" target="_blank" rel="noopener" href="'+link('أرغب في طلب عطر '+x.n+' من '+x.b+' حجم '+z[0]+' مل')+'">'+(out?'اسأل عن التوفر':'اسأل')+'</a>')+'</div>'});
+ SZ.map(function(s,i){return [s,i]}).filter(function(z){return x.has[z[1]]}).forEach(function(z){var pr=x.p[z[1]],lp=x.lp[z[1]],st=x.st[z[1]],lw=x.lw[z[1]],mx=kMax(x.id,z[0]),out=pr>0&&st===0;h+='<div class="prow"><div><p class="title-1">'+z[0]+' مل</p><p class="body-4">'+(out?'نفد المخزون':money(pr,lp))+'</p>'+(pr>0&&st!=null&&st>0&&st<=lw?'<p class="caption-1 low">بقي '+st+(st===1?' فقط':' قطع فقط')+'</p>':'')+'</div>'+(pr>0&&!out?'<div class="pbuy" data-id="'+esc(x.id)+'" data-size="'+z[0]+'">'+kStep(1,false,mx)+'<button type="button" class="btn sm button-sm" data-a="add">أضف للسلة</button></div>':'<a class="btn sm button-sm" target="_blank" rel="noopener" href="'+link('أرغب في طلب عطر '+x.n+' من '+x.b+' حجم '+z[0]+' مل')+'">'+(out?'اسأل عن التوفر':'اسأل')+'</a>')+'</div>'});
  h+='<p class="addmsg caption-1" role="status" hidden></p><p class="caption-1 meta">الأسعار بالدينار الليبي، ونؤكد لك التوفر قبل التسليم أو الدفع.</p></div></div></div>';
  h+=sec('المكونات الافتتاحية',x.t)+sec('القلب',x.m)+sec('القاعدة',x.s)+sec('المكونات',x.f);
  if(x.a.length){var u=usage(x.a);h+='<div class="ns"><h3 class="heading-5">متى تستعمله؟</h3><div class="use">'+u.map(function(v,i){return '<button type="button" class="up u'+v+' t'+i+'"><span class="em" aria-hidden="true">'+UE[i]+'</span><span class="ut"><span class="caption-1">'+UL[i]+'</span><span class="caption-3">'+UT[v]+'</span></span></button>'}).join('')+'</div><p class="caption-1 meta">إرشاد عام محسوب من أكوردات العطر، وقد يختلف حسب بشرتك والطقس.</p></div>'}
@@ -209,9 +209,10 @@ var CK='noir-cart-v1',LK='noir-last-order-v1',MAXQ=20,PAYL={cash:'كاش (عند
 function gid(i){return document.getElementById(i)}
 function kfmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function kP(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
-function kPrice(x,sz){var v=x&&x.p?x.p[sz===50?0:1]:0;return v>0?v:0}
-function kMax(id,sz){var x=kP(id),s=x&&x.st?x.st[sz===50?0:1]:null;return s==null?MAXQ:Math.max(0,Math.min(MAXQ,s))}
-function kLoad(){try{var a=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(a))return [];var o=[];a.forEach(function(l){if(!l)return;var x=kP(l.id),q=Math.floor(+l.qty);if(x&&(l.size===50||l.size===100)&&q>=1&&kPrice(x,l.size)&&kMax(l.id,l.size)>=1)o.push({id:l.id,size:l.size,qty:Math.min(kMax(l.id,l.size),q)})});return o}catch(e){return []}}
+var SZ=[50,75,100,125,200];
+function kPrice(x,sz){var v=x&&x.p?x.p[SZ.indexOf(sz)]:0;return v>0?v:0}
+function kMax(id,sz){var x=kP(id),s=x&&x.st?x.st[SZ.indexOf(sz)]:null;return s==null?MAXQ:Math.max(0,Math.min(MAXQ,s))}
+function kLoad(){try{var a=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(a))return [];var o=[];a.forEach(function(l){if(!l)return;var x=kP(l.id),q=Math.floor(+l.qty);if(x&&SZ.indexOf(l.size)>-1&&q>=1&&kPrice(x,l.size)&&kMax(l.id,l.size)>=1)o.push({id:l.id,size:l.size,qty:Math.min(kMax(l.id,l.size),q)})});return o}catch(e){return []}}
 var CART=kLoad(),FD={},PEND=null,RCO=null,RFRESH=false,UNDO=null;
 var cbtn=gid('cartbtn'),cbadge=gid('cartbadge'),cdlg=gid('cartdlg'),cw=gid('cartw');
 function kSave(){try{localStorage.setItem(CK,JSON.stringify(CART))}catch(e){}}
