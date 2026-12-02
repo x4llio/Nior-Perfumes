@@ -1,4 +1,3 @@
-/* لوحة التحكم: الأساسيات (مساعدات، موجّه، إشعارات، تأكيدات) */
 (function () {
   var A = window.A = { views: {}, acts: {}, forms: {}, tok: 0, q: {} };
 
@@ -51,14 +50,12 @@
     if (!e.status) return 'تعذّر الاتصال بالخادم. تحقق من الإنترنت.';
     return 'حدث خطأ (' + e.status + '): ' + m.slice(0, 120);
   };
-  /* يعرض الخطأ كتنبيه وبعد 401 يخرج للدخول */
   A.fail = function (e) {
     console.error('admin error', e && e.status, e && e.message);
     if (e && e.status === 401) { A.logout('انتهت جلستك. سجّل الدخول من جديد.'); return }
     A.toast(A.errText(e), 'bad');
   };
 
-  /* ---- routing ---- */
   A.parse = function () {
     var h = (location.hash || '').replace(/^#\/?/, ''), qs = '', i = h.indexOf('?');
     if (i >= 0) { qs = h.slice(i + 1); h = h.slice(0, i) }
@@ -96,7 +93,6 @@
   };
   A.reload = function () { A.render() };
 
-  /* ---- delegation ---- */
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]'); if (!el || !document.getElementById('app').contains(el)) return;
     var f = A.acts[el.dataset.act]; if (f) { e.preventDefault(); f(el, e) }
@@ -113,7 +109,6 @@
   A.acts.logout = function () { A.logout() };
   A.logout = function (msg) { SB.signOut().then(function () { A.showLogin(msg) }) };
 
-  /* ---- login ---- */
   A.showLogin = function (msg) {
     A.tok++;
     document.getElementById('app').className = 'app solo';

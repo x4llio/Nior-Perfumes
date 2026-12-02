@@ -1,4 +1,3 @@
-/* الطلبات */
 (function () {
   var E = A.esc;
   var NEXT = { pending: [['confirmed', 'تأكيد الطلب']], confirmed: [['processing', 'بدء التجهيز']], processing: [['shipped', 'تم الشحن']], shipped: [['delivered', 'تم التسليم']] };

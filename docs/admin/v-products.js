@@ -1,9 +1,7 @@
-/* المنتجات والتصنيفات */
 (function () {
   var E = A.esc, PF = null, SIZES = [50, 75, 100, 125, 200];
   var BASE = '/storage/v1/object/public/catalog/';
 
-  /* ---------- قائمة المنتجات ---------- */
   A.views.products = function () {
     return Promise.all([
       SB.get('products?select=id,slug,name,brand,active,featured,images,category_id,categories(name),product_variants(size_ml,price,sale_price,stock)&order=brand.asc,name.asc'),
@@ -38,7 +36,6 @@
     SB.patch('products', 'id=eq.' + encodeURIComponent(el.dataset.id), { active: el.dataset.v === '1' }).then(function () { A.toast('تم التحديث', 'good'); A.render() }).catch(function (e) { el.disabled = false; A.fail(e) });
   };
 
-  /* ---------- نموذج المنتج ---------- */
   function lines(a) { return (a || []).join('، ') }
   function accTxt(a) { return (Array.isArray(a) ? a : []).map(function (t) { return t[0] + ' ' + t[1] }).join('\n') }
   function imgsHtml() {
@@ -97,7 +94,6 @@
   A.acts['img-left'] = function (el) { var i = +el.dataset.i; if (i > 0) { var t = PF.imgs[i - 1]; PF.imgs[i - 1] = PF.imgs[i]; PF.imgs[i] = t; paintImgs() } };
   A.acts['img-right'] = function (el) { var i = +el.dataset.i; if (i < PF.imgs.length - 1) { var t = PF.imgs[i + 1]; PF.imgs[i + 1] = PF.imgs[i]; PF.imgs[i] = t; paintImgs() } };
 
-  /* تصغير الصورة قبل الرفع */
   A.prepImage = function (file) {
     return new Promise(function (res, rej) {
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return rej(new Error('نوع الملف غير مدعوم: ' + file.name));
@@ -179,7 +175,6 @@
         return dels.length ? SB.del('product_variants', 'product_id=eq.' + pid + '&size_ml=in.(' + dels.join(',') + ')') : null;
       }).then(function () { return pid });
     }).then(function (pid) {
-      // حذف الصور المُزالة من التخزين (إن كانت في مخزن المتجر)
       PF.orig.filter(function (u) { return PF.imgs.indexOf(u) < 0 && u.indexOf(BASE) > -1 }).forEach(function (u) { SB.removeFile(decodeURIComponent(u.split(BASE)[1])).catch(function () {}) });
       A.toast('تم حفظ المنتج', 'good'); A.refreshBadge(); location.hash = A.href('products');
     }).catch(function (e) { btn.disabled = false; btn.textContent = 'حفظ'; er.textContent = A.errText(e); if (e && e.status === 401) A.fail(e) });
@@ -194,7 +189,6 @@
     });
   };
 
-  /* ---------- التصنيفات ---------- */
   A.views.categories = function () {
     return Promise.all([SB.get('categories?select=*&order=sort_order.asc,id.asc'), SB.get('products?select=category_id')]).then(function (r) {
       var cnt = {}; r[1].forEach(function (p) { if (p.category_id) cnt[p.category_id] = (cnt[p.category_id] || 0) + 1 });

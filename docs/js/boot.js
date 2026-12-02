@@ -1,4 +1,3 @@
-/* يحمّل العطور والتصنيفات والإعدادات من Supabase ثم يشغّل الموقع. */
 (function () {
   var SEL = 'products?select=slug,name,brand,description,is_niche,top_notes,mid_notes,base_notes,accords,images,bg,featured,sort_order,'
     + 'categories(name,sort_order),product_variants(size_ml,price,sale_price,stock,low_stock_threshold)&active=eq.true&order=sort_order.asc,name.asc';

@@ -1,8 +1,6 @@
-/* المخزون، العملاء، التقييمات، الإعدادات */
 (function () {
   var E = A.esc;
 
-  /* ---------- المخزون ---------- */
   A.views.inventory = function (ctx) {
     var f = ['low', 'out', 'untracked'].indexOf(A.q.f) > -1 ? A.q.f : '';
     return SB.get('product_variants?select=id,size_ml,price,stock,low_stock_threshold,products(id,name,brand,active)&order=product_id.asc,size_ml.asc').then(function (all) {
@@ -40,7 +38,6 @@
     SB.patch('product_variants', 'id=eq.' + f.elements.id.value, { low_stock_threshold: n }).then(function () { A.toast('تم الحفظ', 'good'); A.render() }).catch(A.fail);
   };
 
-  /* ---------- العملاء ---------- */
   A.views.customers = function () {
     return SB.rpc('admin_customers').then(function (rows) {
       var tb = rows.length ? '<div class="tblw"><table><thead><tr><th>الاسم</th><th>الهاتف</th><th>الطلبات</th><th>إجمالي المشتريات</th><th>آخر طلب</th><th></th></tr></thead><tbody id="ctb">' + rows.map(function (c) {
@@ -50,7 +47,6 @@
   };
   A.live.clist = function (el) { var q = el.value.trim().toLowerCase(); document.querySelectorAll('#ctb tr').forEach(function (tr) { tr.hidden = q && tr.dataset.s.indexOf(q) < 0 }) };
 
-  /* ---------- التقييمات ---------- */
   A.views.reviews = function () {
     return SB.get('reviews?select=id,target,name,rating,message,created_at&order=created_at.desc&limit=200').then(function (rows) {
       var tb = rows.length ? '<div class="tblw"><table><thead><tr><th>على</th><th>الاسم</th><th>التقييم</th><th>الرسالة</th><th>التاريخ</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
@@ -62,7 +58,6 @@
     A.ask('حذف هذا التعليق نهائيًا؟', 'حذف', true).then(function (ok) { if (ok) SB.del('reviews', 'id=eq.' + el.dataset.id).then(function () { A.toast('تم الحذف', 'good'); A.render() }).catch(A.fail) });
   };
 
-  /* ---------- الإعدادات ---------- */
   var FIELDS = [
     ['store_name', 'اسم المتجر', 'text'], ['tagline', 'وصف قصير (الفوتر)', 'text'], ['whatsapp', 'رقم واتساب بالصيغة الدولية بدون + (مثال 218912345678)', 'tel'],
     ['address', 'العنوان', 'text'], ['hours', 'ساعات العمل', 'text'], ['instagram', 'رابط إنستغرام (https://…)', 'url'], ['facebook', 'رابط فيسبوك (https://…)', 'url'],

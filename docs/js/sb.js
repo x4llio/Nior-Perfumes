@@ -1,4 +1,3 @@
-/* عميل Supabase خفيف (REST + Auth + Storage) بدون مكتبات. */
 (function () {
   var C = window.NOIR_CONFIG || {};
   var URL = String(C.SUPABASE_URL || '').replace(/\/$/, ''), KEY = C.SUPABASE_KEY || '';
@@ -43,7 +42,6 @@
     if (r.status === 204) return Promise.resolve(null);
     return r.text().then(function (t) { var b = null; try { b = t ? JSON.parse(t) : null } catch (e) { b = { message: t } } if (!r.ok) throw err(r, b); return b });
   }
-  /* request(method, path, {body, headers, raw}) */
   function request(method, path, o, retried) {
     o = o || {};
     var auth = SB.useSession && !!S;
@@ -81,7 +79,6 @@
     return fetch(URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + t } }).catch(function () {});
   };
 
-  /* Storage: bucket عام اسمه catalog */
   SB.publicUrl = function (path) { return URL + '/storage/v1/object/public/catalog/' + path.split('/').map(encodeURIComponent).join('/') };
   SB.upload = function (path, file) {
     return request('POST', '/storage/v1/object/catalog/' + path.split('/').map(encodeURIComponent).join('/'),

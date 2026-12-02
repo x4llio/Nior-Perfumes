@@ -1,4 +1,3 @@
-/* نظرة عامة */
 (function () {
   var E = A.esc;
   A.barChart = function (daily, key, label) {

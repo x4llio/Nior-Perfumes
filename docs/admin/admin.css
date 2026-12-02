@@ -1,5 +1,4 @@
 :root{--accent:#F74B01;--silver:#CBCFD2}
-/* لوحة التحكم - تتبع ألوان الموقع */
 body.adm{background:#0c0a0d;color:var(--silver);margin:0;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:15px;line-height:1.6}
 .adm *{box-sizing:border-box}
 .adm a{color:inherit}

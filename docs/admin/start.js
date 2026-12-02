@@ -1,4 +1,3 @@
-/* نقطة البداية */
 (function () {
   if (!SB.ready) { document.getElementById('app').innerHTML = '<p class="boot">إعدادات الاتصال ناقصة (js/config.js).</p>'; return }
   SB.enableSession();
